@@ -5,12 +5,13 @@ readme="${1:-README.md}"
 start="<!--START_SECTION:github-data-->"
 end="<!--END_SECTION:github-data-->"
 
-# Needs GH_TOKEN with user scope to expose private repos and disk usage
+# Fine-grained tokens get no disk_usage or total_private_repos from /user, so both come from the owned repos list
 user_json="$(gh api user)"
+repos_json="$(gh api --paginate 'user/repos?affiliation=owner&per_page=100' | jq -s 'add // []')"
 
-storage_mb="$(jq -r '(.disk_usage / 1024 * 10 | round) / 10' <<<"$user_json")"
+storage_mb="$(jq -r '(map(.size) | add // 0) / 1024 * 10 | round / 10' <<<"$repos_json")"
 public_repos="$(jq -r '.public_repos' <<<"$user_json")"
-private_repos="$(jq -r '.total_private_repos' <<<"$user_json")"
+private_repos="$(jq -r 'map(select(.private)) | length' <<<"$repos_json")"
 if [ "$(jq -r '.hireable // false' <<<"$user_json")" = "true" ]; then
   hire="Opted to Hire"
 else
