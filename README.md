@@ -1,6 +1,6 @@
 ## Hello I'm Samuele Ferri! 👋
 
-<p align='center'><img width=300 align='center' src="https://github.com/samuelexferri/samuelexferri/raw/master/SXF%20Poly.svg"></p>
+<p align='center'><img width=300 align='center' src="https://github.com/samuelexferri/samuelexferri/raw/main/SXF%20Poly.svg"></p>
 
 ### About me
 
